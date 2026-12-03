@@ -3,6 +3,20 @@ set -eu
 
 cd /app
 
+# Demo en Render: genera APP_KEY y APP_URL si no se han definido y prepara SQLite
+if [ -z "${APP_KEY:-}" ]; then
+    APP_KEY="$(php artisan key:generate --show --no-ansi)"
+    export APP_KEY
+fi
+if [ -z "${APP_URL:-}" ] && [ -n "${RENDER_EXTERNAL_URL:-}" ]; then
+    export APP_URL="${RENDER_EXTERNAL_URL}"
+fi
+if [ "${DB_CONNECTION:-}" = "sqlite" ]; then
+    DB_FILE="${DB_DATABASE:-/app/database/database.sqlite}"
+    mkdir -p "$(dirname "${DB_FILE}")"
+    touch "${DB_FILE}"
+fi
+
 PERSIST_ROOT="${PERSISTENT_STORAGE_PATH:-/var/data/storage}"
 if [ -d "${PERSIST_ROOT}" ] && [ -w "${PERSIST_ROOT}" ]; then
     UPLOADS="${PERSIST_ROOT}/app/public"

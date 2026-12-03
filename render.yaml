@@ -1,0 +1,36 @@
+# Demo de portfolio en Render (plan gratuito): Laravel + Vue en un solo servicio, con SQLite.
+# Los datos vuelven al estado inicial cada vez que el servicio se reinicia.
+services:
+  - type: web
+    name: proreformas-demo
+    runtime: docker
+    plan: free
+    rootDir: laravel-vue
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /app/database/database.sqlite
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: public
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: RUN_SEEDERS
+        value: "true"
+      - key: DEMO_ADMIN_PASSWORD
+        generateValue: true

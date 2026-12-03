@@ -21,6 +21,10 @@ const showWhatsappFab = computed(() => !useMinimalLayout.value && route.name !==
 
 <template>
   <div class="min-h-screen flex flex-col bg-zinc-50 text-zinc-800">
+    <!-- Demo de portfolio: aviso para que nadie la confunda con la web oficial de la empresa -->
+    <div role="note" class="bg-[#1f2a1c] text-[#f3f1ea] text-sm text-center px-4 py-2 print:hidden">
+      Proyecto de prácticas de Minda Huang y Ali Lekhal Hanifi · Demostración, no es la web oficial de la empresa
+    </div>
     <AppDownloadBanner v-if="!useMinimalLayout" @visibility="handleBannerVisibility" />
     <SiteHeader v-if="!useMinimalLayout" />
     <main class="flex-1">

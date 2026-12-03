@@ -39,7 +39,7 @@ COPY --from=frontend_builder /app/public/build ./public/build
 
 RUN addgroup -g 1000 www && adduser -D -u 1000 -G www www \
  && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
- && chown -R www:www storage bootstrap/cache public \
+ && chown -R www:www storage bootstrap/cache public database \
  && chmod +x /app/start-render.sh
 
 USER www

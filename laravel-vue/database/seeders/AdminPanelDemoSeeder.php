@@ -24,7 +24,7 @@ class AdminPanelDemoSeeder extends Seeder
             ['email' => 'admin@proreformasvlc.com'],
             [
                 'name' => 'Admin ProReformas',
-                'password' => Hash::make('Admin12345!'),
+                'password' => Hash::make(env('DEMO_ADMIN_PASSWORD', 'Admin12345!')),
                 'rol' => 'admin',
                 'activo' => true,
             ]
