@@ -1,6 +1,6 @@
 # ProReformasVLC
 
-Web corporativa para una empresa de reformas de Valencia, desarrollada en equipo por **Minda Huang** y **Ali Lekhal Hanifi** durante las prácticas del Grado Superior en Desarrollo de Aplicaciones Web (febrero–junio de 2026). El historial de commits recoge la autoría de cada cambio.
+Web corporativa para una empresa de reformas de Valencia, desarrollada en equipo por **Minda Huang** y **Ali Lekhal Hanifi** (febrero–junio de 2026). El historial de commits recoge la autoría de cada cambio.
 
 > Este repositorio es una copia para portfolio del proyecto original ([MiN-115-H/ProReformasVlc](https://github.com/MiN-115-H/ProReformasVlc)), con todo su historial. La demo publicada lleva un aviso visible: **no es la web oficial de la empresa**.
 
